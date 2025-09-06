@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="container mt-5" style="max-width: 400px;">
+    <h2 class="text-center mb-4"  style="color: white;">Add Appointment</h2>
+    <form action="{{ url_for('add_appointments') }}" method="post">
+
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="patient_name" name="patient_name" placeholder="Enter Patient Name" required>
+            <label for="patient_name">Patient Name</label>
+        </div>
+
+        <div class="form-floating mb-3">
+            <select class="form-select" id="doctor_id" name="doctor_id" required>
+                <option value="">Select a Doctor</option>
+                {% for doctor in doctors %}
+                    <option value="{{ doctor.Id }}">{{ doctor.Name }} ({{ doctor.Specialization }})</option>
+                {% endfor %}
+            </select>
+            <label for="doctor_id">Doctor</label>
+        </div>
+
+        <div class="form-floating mb-3">
+            <input type="date" class="form-control" id="date" name="date" required>
+            <label for="date">Appointment Date</label>
+        </div>
+
+        <div class="form-floating mb-3">
+            <select class="form-select" id="status" name="status" required>
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Completed">Completed</option>
+            </select>
+            <label for="status">Status</label>
+        </div>
+        <!-- <button type="submit" class="btn btn-outline-primary" value="submit">Submit</button> -->
+<!-- <button type="submit" class="btn btn-outline-light" value="submit">Submit</button> -->
+        <input class="btn btn-primary w-100" type="submit" value="Submit" >
+    </form>
+</div>
+{% endblock %}

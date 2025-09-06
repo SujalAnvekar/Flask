@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4" style="color: white;">Appointments</h2>
+    <table class="table table-bordered table-striped text-center align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Patient</th>
+                <th scope="col">Doctor</th>
+                <th scope="col">Specialization</th>
+                <th scope="col">Date</th>
+                <th scope="col">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for apt in new_apt %}
+            <tr>
+                <td>{{ apt.Id }}</td>
+                <td>{{ apt.patient_name }}</td>
+                <td>{{ apt.doctor.Name if apt.doctor else "Unknown" }}</td>
+                <td>{{ apt.doctor.Specialization if apt.doctor else "N/A" }}</td>
+                <td>{{ apt.date }}</td>
+                <td>{{ apt.status }}</td>
+            </tr> 
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock body %}

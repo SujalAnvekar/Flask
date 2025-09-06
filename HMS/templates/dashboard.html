@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="container mt-5 text-center">
+    <h1 class="mb-5" style="color: white;">Welcome to Dashboard {{ user }} !!</h1>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-12 col-sm-6 col-lg-4">
+    <a href="{{url_for('add_appointments')}}" 
+       class="btn w-100 p-5 fs-3 fw-bold rounded-4"
+       style="background-color:#00bcd4; color:rgb(0, 0, 0);">
+        Appointments
+    </a>
+</div>
+
+<div class="col-12 col-sm-6 col-lg-4">
+    <a href="{{url_for('add_patients')}}" 
+       class="btn w-100 p-5 fs-3 fw-bold rounded-4"
+       style="background-color:#2ecc71; color:rgb(0, 0, 0);">
+        Patients
+    </a>
+</div>
+
+<div class="col-12 col-sm-6 col-lg-4">
+    <a href="{{url_for('add_doctors')}}" 
+       class="btn w-100 p-5 fs-3 fw-bold rounded-4"
+       style="background-color:#9b59b6; color:rgb(0, 0, 0);">
+        Doctors
+    </a>
+</div>
+
+<div class="col-12 col-sm-6 col-lg-4">
+    <a href="/patients" 
+       class="btn w-100 p-5 fs-3 fw-bold rounded-4"
+       style="background-color:#f1c40f; color:black;">
+        View Patients
+    </a>
+</div>
+
+<div class="col-12 col-sm-6 col-lg-4">
+    <a href="/appointments" 
+       class="btn w-100 p-5 fs-3 fw-bold rounded-4"
+       style="background-color:#95a5a6; color:rgb(0, 0, 0);">
+        View Appointments
+    </a>
+</div>
+
+<div class="col-12 col-sm-6 col-lg-4">
+    <a href="/doctors" 
+       class="btn w-100 p-5 fs-3 fw-bold rounded-4"
+       style="background-color:#4682b4; color:rgb(0, 0, 0);">
+        View Doctors
+    </a>
+</div>
+
+    </div>
+</div>
+{% endblock body %}
